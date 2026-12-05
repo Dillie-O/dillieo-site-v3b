@@ -4,6 +4,7 @@ description: The Toolkit Backstory Part 3
 published: 2009-06-17
 category: Development
 tags: [ccg-toolkit, coding, deck-studio, netrep, ronin]
+projects: [ccg-toolkit]
 ---
 
 As I had mentioned at the end of my last post, things were not faring too well on the Empyre Group front. Empyre Group was closing its doors. I never found out the full reasons behind things, but I do know there was intent to make money wtih the various ventures Empyre Group was putting forward, but they were not panning out. In the wake of this, all of the entities within Empyre Group (City of Gamers Forums, netrep, Deck Studio, RONIN) were given to the various members that worked on them to continue with them as they saw fit. This wasn't too big of a change, since we were a pretty close knit group already, sharing the tournament card registry and providing support through the forums.

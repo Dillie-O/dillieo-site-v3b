@@ -6,6 +6,7 @@ image: images/posts/2017-02-prayer_odyssey_updates.png
 imageAlt: prayer_odyssey_updates
 category: Development
 tags: [geekery, prayer, prayer-odyssey, updates]
+projects: [prayer-odyssey]
 ---
 
 Sometimes progress can be slow, but it is still worth it...

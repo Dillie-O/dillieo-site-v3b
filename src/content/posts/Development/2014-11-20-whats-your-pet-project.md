@@ -4,6 +4,7 @@ description: Whats Your Pet Project
 published: 2014-11-20
 category: Development
 tags: [coding, fun, language, learning, projects, technology]
+projects: [trellodoro, prayer-odyssey]
 ---
 
 I have a saying that “when I’m not coding, I’m coding.” I love what I do that much. I also bought into the commercials back in the day that stated “never stop learning.” So how do I fuse the two together? I do so through fun and educational pet projects.

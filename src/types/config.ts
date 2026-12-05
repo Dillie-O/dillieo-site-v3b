@@ -41,6 +41,7 @@ export enum LinkPreset {
 	CV = 4,
 	Discoveries = 5,
 	Contact = 6,
+	Projects = 7,
 }
 
 export type NavBarLink = {
@@ -150,4 +151,37 @@ export type CVContent = {
 
 export type CVConfig = {
 	sections: CVSection[];
+};
+
+export type ProjectStatus = "new" | "relaunched" | "active" | "archived";
+
+export type Project = {
+	/** Stable id. Posts join a project's lore with `projects: [id]` in their frontmatter. */
+	id: string;
+	name: string;
+	tagline?: string;
+	/** What it is, in a sentence or two. */
+	description: string;
+	/** The backstory: why it exists and how it came to be. */
+	lore?: string;
+	/** Screenshot or banner, relative to src/assets (e.g. "images/posts/foo.webp"). */
+	image?: string;
+	/** Iconify icon shown when there is no image (e.g. "material-symbols:air-rounded"). */
+	icon?: string;
+	status: ProjectStatus;
+	/** Year the project's story began. */
+	since?: number;
+	/** Shown in the homepage "Featured Projects" strip. */
+	featured?: boolean;
+	technologies?: string[];
+	links?: {
+		live?: string;
+		source?: string;
+	};
+	highlights?: string[];
+};
+
+export type ProjectsConfig = {
+	intro: string;
+	projects: Project[];
 };

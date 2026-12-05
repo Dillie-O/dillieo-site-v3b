@@ -6,6 +6,7 @@ image: images/posts/2016-04-xamarin-logo.jpg
 imageAlt: xamarin-logo
 category: Development
 tags: [net, coding, firewall, mobile-development, vmware-fusion, xamarin]
+projects: [prayer-odyssey]
 ---
 
 As I’m working through my [Prayer Odyssey](http://www.prayerodyssey.com) project, I’m in the process of building native mobile apps, thanks to Xamarin. However, I hit a snag that was preventing me from testing things locally. For some reason I kept receiving timeout errors, when I could clearly see that the API was running. After a bit of digging (combined with a little hair pulling and head pounding), I tracked down the issue. The mobile app on the iOS simulator couldn’t connect to the API on a VMWare Fusion virtual machine. Here’s how you get this to work.

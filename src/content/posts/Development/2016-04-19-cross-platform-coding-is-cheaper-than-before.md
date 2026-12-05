@@ -6,6 +6,7 @@ image: images/posts/2016-04-xamarin-logo.jpg
 imageAlt: xamarin-logo
 category: Development
 tags: [net, coding, mobile-development, xamarin]
+projects: [prayer-odyssey]
 ---
 
 I’ve been itching to expand my [Prayer Odyssey](http://www.prayerodyssey.com) project to include native mobile apps. I believe it will be more of a need than a nice to have given how notifications work and how a truly responsive experience can be trickier than it initially seems. For me, I’ve had my eyes on [Xamarin](https://www.xamarin.com) for quite a while now.

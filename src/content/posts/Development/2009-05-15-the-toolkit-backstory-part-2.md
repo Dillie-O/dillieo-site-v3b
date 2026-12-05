@@ -4,6 +4,7 @@ description: The Toolkit Backstory Part 2
 published: 2009-05-15
 category: Development
 tags: [ccg-toolkit, coding, deck-studio, netrep, ronin]
+projects: [ccg-toolkit]
 ---
 
 So I was in! I was part of a group making some good software and overall improving the Yu-Gi-Oh! community. To my suprise, there was already a decent infrastructure in place. There was the [netrep site](http://netrep.net/), quickly moving up the ranks since it had card data and rulings. There was [RONIN](http://roninpro.com/), being quickly consumed by judges everywhere, and the [City of Gamers](http://cogonline.net/) website, which was kind of the hub for the applications, but more importantly was standing out as a forum site that didn't tolerate the flaming and trolling that a lot of other sites were known for.

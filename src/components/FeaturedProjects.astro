@@ -1,0 +1,49 @@
+---
+import { Icon } from "astro-icon/components";
+import {
+	getProjectStatusLabel,
+	getProjectsWithPosts,
+	getProjectUrl,
+} from "../utils/project-utils";
+import { url } from "../utils/url-utils";
+import ProjectMedia from "./ProjectMedia.astro";
+
+interface Props {
+	class?: string;
+	style?: string;
+}
+
+const { class: className, style } = Astro.props;
+const featured = (await getProjectsWithPosts()).filter((p) => p.featured);
+---
+{featured.length > 0 && (
+    <section class:list={["card-base p-4 md:p-6 mb-4", className]} style={style}>
+        <div class="flex items-center justify-between mb-3 px-1">
+            <h2 class="flex items-center gap-2 text-lg font-bold text-black/90 dark:text-white/90">
+                <Icon name="material-symbols:rocket-launch-outline-rounded" class="text-[var(--primary)] text-xl" />
+                Featured Projects
+            </h2>
+            <a href={url("/projects/")} class="flex items-center gap-1 text-sm font-bold text-[var(--primary)] hover:underline">
+                All projects
+                <Icon name="material-symbols:chevron-right-rounded" class="text-lg" />
+            </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {featured.map((project) => (
+                <a href={getProjectUrl(project.id)}
+                   class="group flex flex-col overflow-hidden rounded-xl border border-[var(--line-divider)] bg-[var(--card-bg)] hover:border-[var(--primary)] transition active:scale-[0.98]">
+                    <ProjectMedia project={project} class="h-28" iconClass="text-5xl" />
+                    <div class="flex flex-col gap-1 p-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-black/90 dark:text-white/90 group-hover:text-[var(--primary)] transition">{project.name}</span>
+                            <span class="shrink-0 px-2 py-0.5 rounded-full text-[0.65rem] font-bold uppercase tracking-wide bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+                                {getProjectStatusLabel(project)}
+                            </span>
+                        </div>
+                        {project.tagline && <span class="text-sm text-black/60 dark:text-white/60">{project.tagline}</span>}
+                    </div>
+                </a>
+            ))}
+        </div>
+    </section>
+)}

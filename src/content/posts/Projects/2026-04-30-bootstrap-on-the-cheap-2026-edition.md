@@ -9,6 +9,7 @@ imageCreditUrl: ''
 category: Projects
 tags: [agile,bootstrap,budget,cloud,hosting]
 draft: false
+projects: [agile-arcade]
 ---
 
 Back in 2019, I [wrote a series](/posts/development/2019-01-16-bootstrap-your-app-for-free-part-1-tools-and-resources/) on how to build your side project without spending any  money, or very little. Times were tight, there were kids to support, and yet there was still an itch to get something creative out into the world! The landscape has changed a lot since then. Some tools are gone, new ones have taken their place, things are still tight, but the core idea hasn't changed at all.

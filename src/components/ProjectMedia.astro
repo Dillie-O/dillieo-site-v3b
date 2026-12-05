@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { Project } from "../types/config";
+
+interface Props {
+	project: Project;
+	class?: string;
+	/** Size of the fallback icon. */
+	iconClass?: string;
+}
+
+const { project, class: className, iconClass = "text-6xl" } = Astro.props;
+
+// Project images live under src/assets, same as post images.
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	"../assets/**/*.{png,jpg,jpeg,webp,gif}",
+);
+let image: ImageMetadata | undefined;
+if (project.image) {
+	const loader = images[`../assets/${project.image}`];
+	if (!loader) {
+		throw new Error(
+			`Project "${project.id}" image not found: src/assets/${project.image}`,
+		);
+	}
+	image = (await loader()).default;
+}
+const icon = project.icon ?? "material-symbols:rocket-launch-outline-rounded";
+---
+<div class:list={[
+    "relative overflow-hidden flex items-center justify-center",
+    "bg-gradient-to-br from-[var(--btn-regular-bg)] to-[var(--btn-regular-bg-hover)]",
+    className,
+]}>
+    {image ? (
+        <Image src={image} alt={`${project.name} screenshot`} class="w-full h-full object-contain p-3" />
+    ) : (
+        <Icon name={icon} class:list={["text-[var(--primary)] opacity-80", iconClass]} />
+    )}
+</div>

@@ -25,6 +25,10 @@ export const LinkPresets: { [key in LinkPreset]: NavBarLink } = {
 		name: "Discoveries",
 		url: "/discoveries/",
 	},
+	[LinkPreset.Projects]: {
+		name: "Projects",
+		url: "/projects/",
+	},
 	[LinkPreset.Contact]: {
 		name: "Contact",
 		url: "/contact/",

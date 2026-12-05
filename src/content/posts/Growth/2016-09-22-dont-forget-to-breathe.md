@@ -6,6 +6,7 @@ image: images/posts/2016-09-apple_watch_breathe.jpg
 imageAlt: apple_watch_breathe
 category: Growth
 tags: [balance, breathing, life, mental, physical, relaxation, stress]
+projects: [one-minute-to-breathe]
 ---
 
 I recently updated my Apple Watch to watchOS3 and was later greeted mid-morning with a prompt on my wrist to breathe...

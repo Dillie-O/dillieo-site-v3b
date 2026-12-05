@@ -4,6 +4,7 @@ description: The Leviathan That Is Searching
 published: 2009-05-21
 category: Development
 tags: [coding]
+projects: [ccg-toolkit]
 ---
 
 I realize I'm jumping ahead a little bit in the chronological sequence of the Toolkit history, but I wanted to segue a bit to reflect upon an aspect of the toolkit that has probably been the most significant issue in the whole toolkit: searching for cards.

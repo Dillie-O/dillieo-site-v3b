@@ -6,6 +6,7 @@ image: images/posts/2019-01-macbook-apple-imac-computer-39284.jpg
 imageAlt: Apple Laptop
 category: Development
 tags: [cloud, coding, geekery, hosting, iaas, paas, providers]
+projects: [bookmarkinator]
 ---
 
 <!-- wp:paragraph -->

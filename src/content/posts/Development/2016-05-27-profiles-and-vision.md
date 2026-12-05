@@ -6,6 +6,7 @@ image: images/posts/2016-05-20160526_185247000_ios.png
 imageAlt: 20160526_185247000_ios
 category: Development
 tags: [geekery, link, prayer, prayer-odyssey]
+projects: [prayer-odyssey]
 ---
 
 More progress!

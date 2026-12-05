@@ -6,6 +6,7 @@ image: images/posts/2016-10-nativescript_logo.png
 imageAlt: nativescript_logo
 category: Development
 tags: [android, coding, ios, mobile-development, nativescript]
+projects: [prayer-odyssey]
 ---
 
 Late last week I had the opportunity to sit in on a demo for [NativeScript](https://www.nativescript.org). It's a platform that allows you to write cross platform mobile apps using the iOS / Android native code, which gives you a lot more speed and features than the "Hybrid" platforms / tools you may have heard about. I've been around long enough to have heard about a lot of platforms and even dabbled a few, but this is the first one that is starting to peek my interest over Xamarin...

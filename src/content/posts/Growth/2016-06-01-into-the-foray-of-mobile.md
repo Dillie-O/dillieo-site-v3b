@@ -6,6 +6,7 @@ image: images/posts/2016-06-xamagon.png
 imageAlt: xamagon
 category: Growth
 tags: [android, ios, life, mobile, link, prayer-odyssey, xamarin]
+projects: [prayer-odyssey]
 ---
 
 Here we go!

@@ -13,6 +13,7 @@ import ImageWrapper from "../../components/misc/ImageWrapper.astro";
 import PostMetadata from "../../components/PostMeta.astro";
 import { profileConfig, siteConfig } from "../../config";
 import { formatDateToYYYYMMDD } from "../../utils/date-utils";
+import { getProjectById, getProjectUrl } from "../../utils/project-utils";
 
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
@@ -31,6 +32,10 @@ if (import.meta.env.PROD && entry.data.draft === true) {
 const { Content, headings } = await entry.render();
 
 const { remarkPluginFrontmatter } = await entry.render();
+
+const loreProjects = entry.data.projects
+	.map((id) => getProjectById(id))
+	.filter((p) => p !== undefined);
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -94,6 +99,18 @@ const jsonLd = {
                         tags={entry.data.tags}
                         category={entry.data.category}
                 ></PostMetadata>
+                {loreProjects.length > 0 && (
+                    <div class="flex flex-wrap items-center gap-2 mb-5 text-sm text-black/50 dark:text-white/50">
+                        <Icon name="material-symbols:history-edu-outline-rounded" class="text-lg text-[var(--primary)]" />
+                        <span>Part of the lore of</span>
+                        {loreProjects.map((project) => (
+                            <a href={getProjectUrl(project.id)}
+                               class="px-2.5 py-0.5 rounded-lg font-bold bg-[var(--btn-regular-bg)] text-[var(--primary)] hover:bg-[var(--btn-regular-bg-hover)] transition">
+                                {project.name}
+                            </a>
+                        ))}
+                    </div>
+                )}
                 {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}
             </div>
 

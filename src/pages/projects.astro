@@ -1,0 +1,55 @@
+---
+export const prerender = true;
+
+import { Icon } from "astro-icon/components";
+import ProjectCard from "../components/ProjectCard.astro";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getProjectsWithPosts, projectsConfig } from "../utils/project-utils";
+
+const projects = await getProjectsWithPosts();
+const current = projects.filter((p) => p.status !== "archived");
+const vault = projects.filter((p) => p.status === "archived");
+const totalPosts = projects.reduce((sum, p) => sum + p.posts.length, 0);
+---
+<MainGridLayout title="Projects" description="Side projects, experiments, and the stories behind them">
+    <div class="flex flex-col gap-4">
+        <div class="card-base px-6 md:px-9 py-6 onload-animation">
+            <h1 class="relative text-3xl md:text-[2.25rem]/[2.75rem] font-bold text-black/90 dark:text-white/90 mb-3
+                md:before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)]
+                before:absolute before:top-[0.75rem] before:left-[-1.125rem]">
+                Projects
+            </h1>
+            <p class="text-black/75 dark:text-white/75">{projectsConfig.intro}</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm text-black/40 dark:text-white/40">
+                <span class="flex items-center gap-1">
+                    <Icon name="material-symbols:rocket-launch-outline-rounded" />
+                    {projects.length} projects
+                </span>
+                <span class="flex items-center gap-1">
+                    <Icon name="material-symbols:article-outline-rounded" />
+                    {totalPosts} posts along the way
+                </span>
+            </div>
+        </div>
+
+        {current.length > 0 && (
+            <>
+                <h2 class="px-2 mt-2 text-sm font-bold uppercase tracking-widest text-black/50 dark:text-white/50 onload-animation">
+                    Now Building
+                </h2>
+                {current.map((project, i) => (
+                    <ProjectCard project={project} class="onload-animation" style={`animation-delay: calc(var(--content-delay) + ${i * 50}ms)`} />
+                ))}
+            </>
+        )}
+
+        {vault.length > 0 && (
+            <>
+                <h2 class="px-2 mt-4 text-sm font-bold uppercase tracking-widest text-black/50 dark:text-white/50">
+                    From the Vault
+                </h2>
+                {vault.map((project) => <ProjectCard project={project} />)}
+            </>
+        )}
+    </div>
+</MainGridLayout>

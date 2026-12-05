@@ -17,6 +17,9 @@ const postsCollection = defineCollection({
 
 		series: z.string().optional(),
 
+		/* Project ids (see src/config/projects.json) whose lore this post belongs to */
+		projects: z.array(z.string()).optional().default([]),
+
 		/* For internal use */
 		prevTitle: z.string().default(""),
 		prevSlug: z.string().default(""),

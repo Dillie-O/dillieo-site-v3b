@@ -6,6 +6,7 @@ image: images/posts/2016-03-20160322_165021000_ios.png
 imageAlt: 20160322_165021000_iOS
 category: Projects
 tags: [geekery, prayer, project]
+projects: [prayer-odyssey]
 ---
 
 This is effectively a re-blog of my post over at Prayer Odyssey
