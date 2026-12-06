@@ -245,6 +245,21 @@ const bannerOffset =
 	.navbar-hidden {
 		@apply opacity-0 -translate-y-16
 	}
+
+	/* Below the desktop layout, size the banner to just the part that's visible.
+	   The default box is much taller than it is wide here, so object-cover was
+	   cropping away most of a wide banner's width. */
+	@media (max-width: 1023px) {
+		.enable-banner #banner-wrapper {
+			top: 0 !important; /* overrides the inline negative offset */
+			height: var(--banner-height);
+			transform: none;
+		}
+		.enable-banner #banner {
+			height: 100%;
+			transform: none;
+		}
+	}
 	
 }
 </style>
@@ -253,6 +268,7 @@ const bannerOffset =
 import { OverlayScrollbars } from 'overlayscrollbars';
 import { getHue, getStoredTheme, setHue, setTheme, onThemeChange } from "../utils/setting-utils";
 import { pathsEqual, url } from "../utils/url-utils";
+import { setupCarouselControls } from "../utils/carousel";
 import {
 	BANNER_HEIGHT,
 	BANNER_HEIGHT_HOME,
@@ -549,6 +565,9 @@ function initializeSite() {
 
 	// 设置 Swup 导航钩子
 	setupSwupHooks();
+
+	// Prev/next buttons for carousels (e.g. Featured Projects); delegated, so it survives Swup swaps
+	setupCarouselControls();
 
 	// 首次加载页面时，执行内容初始化
 	initPageContent();

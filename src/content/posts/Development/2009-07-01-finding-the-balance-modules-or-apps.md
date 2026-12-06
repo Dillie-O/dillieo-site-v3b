@@ -4,6 +4,7 @@ description: Finding The Balance Modules Or Apps
 published: 2009-07-01
 category: Development
 tags: [coding]
+projects: [ccg-toolkit]
 ---
 
 As I'm continuing down the road of getting all of the Toolkit apps to 2.0 status, I've come to an interesting fork in the road that I'm not quite sure how to resolve at this point. The ultimate question is this:

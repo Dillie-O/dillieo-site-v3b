@@ -6,6 +6,7 @@ image: images/posts/2019-01-pexels-photo-258174.jpg
 imageAlt: Bootstrap Your App For Free Part 3 Security And Naming
 category: Development
 tags: [coding, domain, geekery, naming, security]
+projects: [bookmarkinator]
 ---
 
 <!-- wp:paragraph -->

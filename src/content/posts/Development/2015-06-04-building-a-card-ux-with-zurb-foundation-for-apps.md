@@ -6,6 +6,7 @@ image: images/posts/2015-06-zurb_card_swipe1.jpg
 imageAlt: Building A Card Ux With Zurb Foundation For Apps
 category: Development
 tags: [angularjs, carousel, coding, foundation, touch, z4a, zurb]
+projects: [prayer-odyssey]
 ---
 
 As I’ve been working through my [Prayer Journal](http://prayerjournal.apphb.com) app (I’m looking for [beta testers](https://prayerjournalapp.wordpress.com/2015/05/27/almost-there-looking-for-beta-testers/) now if you’re interested) I’ve been trying to find a way to replicate the “card experience” that you find in a lot of apps nowadays. A simple left/right swipe will allow you to browse all of items in a list you have generated. It is rather intuitive and very mobile friendly. I’ve been building Prayer Journal using [Zurb Foundation for Apps](http://foundation.zurb.com/apps/) (Z4A) and love it. The one thing I haven’t found yet in the framework is a way to build such an interface. With some additional library support however, you can make this happen.

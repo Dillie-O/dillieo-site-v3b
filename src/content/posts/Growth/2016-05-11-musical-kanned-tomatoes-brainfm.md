@@ -6,6 +6,7 @@ image: images/posts/2016-05-cannedtomatoesbrainfm.jpg
 imageAlt: cannedtomatoesbrainfm
 category: Growth
 tags: [focus, geekery, kanban, music, personal-kanban, pomodoro]
+projects: [trellodoro]
 ---
 
 While I haven’t been the best at adhering to it, I’m still a big fan of Kanban and Pomodoro techniques for keeping myself organized and productive. I like it enough to have [written about it](/kanned-tomatoes-a-kanban-pomodoro-way-of-getting-things-done) and even made a [tool](http://trellodoro.apphb.com/) to help. Another big aspect that helps me with my workflow is music. I tend to bounce around a bit between Electro House, Trance, Ambient, and even Gregorian Chant. However, I’ve found a new resource that is worth adding to the tool belt.

@@ -52,6 +52,11 @@
           "type": "string"
         },
         {
+          "title": "projects",
+          "name": "projects",
+          "type": "list"
+        },
+        {
           "title": "draft",
           "name": "draft",
           "type": "boolean"

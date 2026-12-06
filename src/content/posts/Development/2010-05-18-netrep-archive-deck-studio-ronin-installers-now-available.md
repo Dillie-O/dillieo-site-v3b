@@ -4,6 +4,7 @@ description: Netrep Archive Deck Studio Ronin Installers Now Available
 published: 2010-05-18
 category: Development
 tags: [ccg-toolkit, coding, deck-studio, netrep, ronin]
+projects: [ccg-toolkit]
 ---
 
 A quick note for any of you still looking for Netrep/Deck Studio/RONIN details

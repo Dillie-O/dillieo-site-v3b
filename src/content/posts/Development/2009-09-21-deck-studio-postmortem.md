@@ -4,6 +4,7 @@ description: Deck Studio Postmortem
 published: 2009-09-21
 category: Development
 tags: [ccg-toolkit, coding, deck-studio, netrep, ronin]
+projects: [ccg-toolkit]
 ---
 
 _For those if you that aren't in the software developer lingo, the postmortem typically occurs when a software project has been released into production, or even retired. Considering I have yet to do one, I figured I'd take the instance of the latter and use it to help reflect forward. Of course, I found a nice outline for one on the _[_StackOverflow_](http://stackoverflow.com/questions/38066/whats-your-post-mortem-meeting-format)_ site and I figured I'd pull a few items._

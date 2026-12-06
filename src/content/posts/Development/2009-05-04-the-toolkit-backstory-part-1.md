@@ -4,6 +4,7 @@ description: The Toolkit Backstory Part 1
 published: 2009-05-04
 category: Development
 tags: [ccg-toolkit, coding, deck-studio, netrep, ronin]
+projects: [ccg-toolkit]
 ---
 
 Back in 2004 or so, I was just getting my feet wet in the Yu-Gi-Oh community. I loved the game, but was a little bit of a "closet duelist" since I had no clue how many 20 somethings were actually playing the game. My excuse was to get into judging. I figured that way I could get an idea for the field, plus getting a handle on the game and helping others do so was a big passion of mine.

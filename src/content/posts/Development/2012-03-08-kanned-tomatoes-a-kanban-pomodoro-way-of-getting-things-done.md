@@ -6,6 +6,7 @@ image: images/posts/2012-03-cannedtomatoes.jpg
 imageAlt: Pomodoro Kanban
 category: Development
 tags: [geekery, getting-things-done, gtd, kanban, pomodoro, pomodoro-crate, tools, trello]
+projects: [trellodoro]
 ---
 
 _Edit: I've finally built a tool to integrate Trello and Pomodoro! Check out [Trellodoro](/introducing-trellodoro-trello-pomodoro-personal-kanban-bliss)._

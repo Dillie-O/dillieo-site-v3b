@@ -6,6 +6,7 @@ image: images/posts/2016-04-win10x64-vairocina.png
 imageAlt: Win10x64-Vairocina
 category: Growth
 tags: [life]
+projects: [prayer-odyssey]
 ---
 
 I'm close to finishing the "MVP" and moving to mobile, so now it's time to start looking for some donations...

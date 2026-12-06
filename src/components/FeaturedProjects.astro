@@ -1,0 +1,80 @@
+---
+import { Icon } from "astro-icon/components";
+import {
+	getProjectStatusLabel,
+	getProjectsWithPosts,
+	getProjectUrl,
+} from "../utils/project-utils";
+import { url } from "../utils/url-utils";
+import ProjectMedia from "./ProjectMedia.astro";
+
+interface Props {
+	class?: string;
+	style?: string;
+}
+
+const { class: className, style } = Astro.props;
+const projects = await getProjectsWithPosts();
+const featured = projects.filter((p) => p.featured);
+
+// Swipeable track; arrows are wired up by setupCarouselControls (src/utils/carousel.ts).
+const trackId = "featured-projects-track";
+// Each slide leaves a sliver of the next one showing, so it's clear there's more.
+const slideClass =
+	"snap-start shrink-0 basis-[82%] sm:basis-[46%] lg:basis-[42%]";
+const arrowClass =
+	"btn-regular rounded-lg h-8 w-8 active:scale-90 text-[var(--primary)]";
+---
+{featured.length > 0 && (
+    <section class:list={["card-base p-4 md:p-6 mb-4", className]} style={style} aria-label="Featured projects">
+        <div class="flex items-center justify-between gap-2 mb-3 px-1">
+            <h2 class="flex items-center gap-2 text-lg font-bold text-black/90 dark:text-white/90">
+                <Icon name="material-symbols:rocket-launch-outline-rounded" class="text-[var(--primary)] text-xl" />
+                Featured Projects
+            </h2>
+            <div class="flex items-center gap-2">
+                <a href={url("/projects/")} class="hidden sm:flex items-center gap-1 mr-1 text-sm font-bold text-[var(--primary)] hover:underline">
+                    All projects
+                    <Icon name="material-symbols:chevron-right-rounded" class="text-lg" />
+                </a>
+                <button type="button" class={arrowClass} data-carousel-dir="-1" aria-controls={trackId} aria-label="Previous project">
+                    <Icon name="material-symbols:chevron-left-rounded" class="text-2xl" />
+                </button>
+                <button type="button" class={arrowClass} data-carousel-dir="1" aria-controls={trackId} aria-label="Next project">
+                    <Icon name="material-symbols:chevron-right-rounded" class="text-2xl" />
+                </button>
+            </div>
+        </div>
+
+        <div
+            id={trackId}
+            tabindex="0"
+            class="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 rounded-xl
+                   focus-visible:outline-2 focus-visible:outline-[var(--primary)]
+                   [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+            {featured.map((project) => (
+                <a href={getProjectUrl(project.id)}
+                   class:list={[slideClass, "group flex flex-col overflow-hidden rounded-xl border border-[var(--line-divider)] bg-[var(--card-bg)] hover:border-[var(--primary)] transition"]}>
+                    <ProjectMedia project={project} class="h-32" iconClass="text-5xl" />
+                    <div class="flex flex-col gap-1 p-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-black/90 dark:text-white/90 group-hover:text-[var(--primary)] transition">{project.name}</span>
+                            <span class="shrink-0 px-2 py-0.5 rounded-full text-[0.65rem] font-bold uppercase tracking-wide bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+                                {getProjectStatusLabel(project)}
+                            </span>
+                        </div>
+                        {project.tagline && <span class="text-sm text-black/60 dark:text-white/60">{project.tagline}</span>}
+                    </div>
+                </a>
+            ))}
+
+            <a href={url("/projects/")}
+               class:list={[slideClass, "group flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--line-divider)] hover:border-[var(--primary)] transition text-[var(--primary)]"]}>
+                <Icon name="material-symbols:arrow-forward-rounded" class="text-4xl transition group-hover:translate-x-1" />
+                <span class="font-bold">All {projects.length} projects</span>
+                <span class="text-sm text-black/50 dark:text-white/50">and the stories behind them</span>
+            </a>
+        </div>
+    </section>
+)}

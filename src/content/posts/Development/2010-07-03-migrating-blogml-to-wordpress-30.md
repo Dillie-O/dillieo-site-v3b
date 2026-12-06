@@ -4,6 +4,7 @@ description: Migrating Blogml To Wordpress 30
 published: 2010-07-03
 category: Development
 tags: [blogml, coding, import, wordpress]
+projects: [blog-migrator]
 ---
 
 _Update (1/18/2013): An amazing developer by the name of [Patrick Daly](http://developdaly.com/) has updated this plugin through GitHub to import tags too. Go grab it [here](https://github.com/developdaly/BlogML-Importer-for-WordPress)!_

@@ -6,6 +6,7 @@ image: images/posts/2014-05-1401285751_1.png
 imageAlt: Kanned Tomatoes An Update
 category: Development
 tags: [geekery, kanban, kanban-flow, organization, pomodoro, time-management, trello]
+projects: [trellodoro]
 ---
 
 _Edit: I've finally built a tool to integrate Trello and Pomodoro! Check out [Trellodoro](/introducing-trellodoro-trello-pomodoro-personal-kanban-bliss)._

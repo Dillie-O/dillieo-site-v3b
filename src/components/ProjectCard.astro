@@ -1,0 +1,158 @@
+---
+import { Icon } from "astro-icon/components";
+import { techIconMap } from "../constants/tech-icons";
+import {
+	getProjectStatusLabel,
+	type ProjectWithPosts,
+} from "../utils/project-utils";
+import { getPostUrlBySlug } from "../utils/url-utils";
+import ProjectMedia from "./ProjectMedia.astro";
+
+interface Props {
+	project: ProjectWithPosts;
+	class?: string;
+	style?: string;
+}
+
+const { project, class: className, style } = Astro.props;
+
+// Show the first few posts up front; the rest fold away.
+const POST_PREVIEW_COUNT = 3;
+const postPreview = project.posts.slice(0, POST_PREVIEW_COUNT);
+const postRest = project.posts.slice(POST_PREVIEW_COUNT);
+const isArchived = project.status === "archived";
+const primaryLink = project.links?.live ?? project.links?.source;
+// Screenshots get room to breathe; icon-only projects get a slimmer banner.
+const mediaClass = project.image ? "h-44 md:h-52" : "h-24 md:h-28";
+
+// Vertical rail with a dot per post.
+const timelineClass =
+	"relative flex flex-col gap-2 pl-5 before:content-[''] before:absolute before:left-[0.3rem] before:top-2 before:bottom-2 before:w-0.5 before:rounded-full before:bg-[var(--line-divider)]";
+const itemClass =
+	"relative flex items-baseline gap-3 before:content-[''] before:absolute before:-left-[1.05rem] before:top-[0.45rem] before:h-2 before:w-2 before:rounded-full before:bg-[var(--primary)]";
+const yearClass =
+	"shrink-0 w-10 text-xs font-mono text-black/40 dark:text-white/40";
+const postLinkClass =
+	"transition font-medium text-black/75 dark:text-white/75 hover:text-[var(--primary)]";
+---
+<article
+    id={project.id}
+    class:list={["card-base scroll-mt-20 overflow-hidden flex flex-col", className]}
+    style={style}
+>
+    {primaryLink ? (
+        <a href={primaryLink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name}`} class="block group">
+            <ProjectMedia project={project} class:list={[mediaClass, "transition group-hover:brightness-105"]} iconClass="text-6xl" />
+        </a>
+    ) : (
+        <ProjectMedia project={project} class={mediaClass} iconClass="text-6xl" />
+    )}
+
+    <div class="p-6 md:p-8 flex flex-col gap-4">
+        <header class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h2 class="text-2xl font-bold text-black/90 dark:text-white/90">{project.name}</h2>
+                <span class:list={[
+                    "px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide",
+                    isArchived
+                        ? "bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50"
+                        : "bg-[var(--btn-regular-bg)] text-[var(--primary)]",
+                ]}>{getProjectStatusLabel(project)}</span>
+                {project.since && project.status !== "new" && (
+                    <span class="text-sm text-black/40 dark:text-white/40">since {project.since}</span>
+                )}
+            </div>
+            {project.tagline && <div class="text-[var(--primary)] font-medium">{project.tagline}</div>}
+        </header>
+
+        <p class="text-black/75 dark:text-white/75">{project.description}</p>
+
+        {project.lore && (
+            <section class="rounded-xl p-4 bg-black/[0.03] dark:bg-white/[0.04] border-l-4 border-[var(--primary)]">
+                <div class="flex items-center gap-2 mb-2 text-sm font-bold uppercase tracking-wide text-[var(--primary)]">
+                    <Icon name="material-symbols:history-edu-outline-rounded" class="text-lg" />
+                    The Lore
+                </div>
+                <p class="text-black/70 dark:text-white/70 leading-relaxed whitespace-pre-line">{project.lore}</p>
+            </section>
+        )}
+
+        {project.highlights && project.highlights.length > 0 && (
+            <ul class="flex flex-col gap-1 text-sm text-black/60 dark:text-white/60">
+                {project.highlights.map((h) => (
+                    <li class="flex items-center gap-2">
+                        <Icon name="material-symbols:check-circle-outline-rounded" class="text-[var(--primary)] shrink-0" />
+                        <span>{h}</span>
+                    </li>
+                ))}
+            </ul>
+        )}
+
+        {project.technologies && project.technologies.length > 0 && (
+            <div class="flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                    <span class="flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium bg-black/5 dark:bg-white/10 text-black/60 dark:text-white/60">
+                        {techIconMap[tech] && <Icon name={techIconMap[tech]} class="text-xs" />}
+                        {tech}
+                    </span>
+                ))}
+            </div>
+        )}
+
+        {(project.links?.live || project.links?.source) && (
+            <div class="flex flex-wrap gap-3">
+                {project.links?.live && (
+                    <a href={project.links.live} target="_blank" rel="noopener noreferrer"
+                       class="btn-regular rounded-lg h-10 px-4 gap-2 font-bold active:scale-95">
+                        <Icon name="material-symbols:open-in-new-rounded" class="text-lg" />
+                        {isArchived ? "Visit the relic" : "Try it"}
+                    </a>
+                )}
+                {project.links?.source && (
+                    <a href={project.links.source} target="_blank" rel="noopener noreferrer"
+                       class="btn-regular rounded-lg h-10 px-4 gap-2 font-bold active:scale-95">
+                        <Icon name="material-symbols:code-rounded" class="text-lg" />
+                        Source
+                    </a>
+                )}
+            </div>
+        )}
+
+        {project.posts.length > 0 && (
+            <section class="pt-4 border-t border-dashed border-[var(--line-divider)]">
+                <div class="flex items-center gap-2 mb-3 font-bold text-black/75 dark:text-white/75">
+                    <Icon name="material-symbols:article-outline-rounded" class="text-xl text-[var(--primary)]" />
+                    From the blog
+                    <span class="text-sm font-normal text-black/40 dark:text-white/40">
+                        · {project.posts.length} {project.posts.length === 1 ? "post" : "posts"}
+                    </span>
+                </div>
+                <ol class={timelineClass}>
+                    {postPreview.map((post) => (
+                        <li class={itemClass}>
+                            <span class={yearClass}>{post.data.published.getFullYear()}</span>
+                            <a href={getPostUrlBySlug(post.slug)} class={postLinkClass}>{post.data.title}</a>
+                        </li>
+                    ))}
+                </ol>
+                {postRest.length > 0 && (
+                    <details class="group">
+                        <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden mt-2 inline-flex items-center gap-1 text-sm font-bold text-[var(--primary)] select-none">
+                            <Icon name="material-symbols:expand-more-rounded" class="text-lg transition group-open:rotate-180" />
+                            <span class="group-open:hidden">{postRest.length} more</span>
+                            <span class="hidden group-open:inline">Show less</span>
+                        </summary>
+                        <ol class:list={[timelineClass, "mt-2"]}>
+                            {postRest.map((post) => (
+                                <li class={itemClass}>
+                                    <span class={yearClass}>{post.data.published.getFullYear()}</span>
+                                    <a href={getPostUrlBySlug(post.slug)} class={postLinkClass}>{post.data.title}</a>
+                                </li>
+                            ))}
+                        </ol>
+                    </details>
+                )}
+            </section>
+        )}
+    </div>
+</article>

@@ -4,6 +4,7 @@ description: Announcing Blog Migrator
 published: 2010-11-17
 category: Development
 tags: [blogml, coding, migration, tools, wordpress]
+projects: [blog-migrator]
 ---
 
 _Taken from the [CodePlex](http://blogmigrator.codeplex.com) site where I've published things:_

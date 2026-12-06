@@ -6,6 +6,7 @@ image: images/posts/2016-02-1454611227_1.png
 imageAlt: On The Joys Of Mvc Architecture
 category: Development
 tags: [coding, controller, model, mvc, programming, view]
+projects: [prayer-odyssey]
 ---
 
 As part of the goals for 2016, one of them is to “reface” my [Prayer Journal](http://prayerjournal.apphb.com) app using the [Angular Material library](https://material.angularjs.org/latest/) provided by Google. In the process of doing this, I’ve come to appreciate (yet again) the joys of building things using MVC architecture.

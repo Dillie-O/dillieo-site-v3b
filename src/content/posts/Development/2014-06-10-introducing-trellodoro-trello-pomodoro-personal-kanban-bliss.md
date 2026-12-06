@@ -6,6 +6,7 @@ image: images/posts/2014-06-1402336996_1.png
 imageAlt: Introducing Trellodoro Trello Pomodoro Personal Kanban Bliss
 category: Development
 tags: [geekery, getting-things-done, gtd, personal-kanban, pomodoro, timer, trello]
+projects: [trellodoro]
 ---
 
 I've been on a quest to make the and the [Pomodoro Technique](http://pomodorotechnique.com/) work for my day to day programming needs. I've tried [not once](/kanned-tomatoes-a-kanban-pomodoro-way-of-getting-things-done), but [two times](/kanned-tomatoes-an-update) to make things work and I think I'm finally making progres..

@@ -6,6 +6,7 @@ image: images/posts/2016-06-prayerodyssey_simulations.png
 imageAlt: PrayerOdyssey_Simulations
 category: Development
 tags: [coding, mobile, link, prayer-odyssey, xamarin]
+projects: [prayer-odyssey]
 ---
 
 Things are really starting to move now!!!
