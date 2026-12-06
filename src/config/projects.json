@@ -24,6 +24,7 @@
 			"tagline": "Your commute, briefed",
 			"description": "An experiment in AI-generated daily news audio. Unbiased news sources are scraped and a simple transcript is generated every morning for your morning commute.",
 			"lore": "An experiment to see whether AI could hand me a short, unbiased news briefing for the morning commute. Each morning, news sources are scraped, a simple transcript is written, and an audio episode is generated.",
+			"image": "images/projects/btw-ai-daily-news-logo.jpg",
 			"icon": "material-symbols:podcasts-rounded",
 			"status": "new",
 			"featured": true,
@@ -34,11 +35,33 @@
 			"highlights": ["AI automation", "Transcript and audio generation"]
 		},
 		{
+			"id": "qr-imprint",
+			"name": "QR Imprint",
+			"tagline": "Your links, ready to scan",
+			"description": "A progressive web app that turns your links into QR codes you can save, swipe through, and share, with the site's brand icon right in the middle of the code.",
+			"lore": "Here I was, at a CMS platform mixer where I met some great people. We decided to connect by sharing LinkedIn profiles to add, but the hassle was crazy! Which name and company to find, which photo, the usual. Turns out there's a QR code, but it's super tiny and hiding in a corner. If only there was a quick and simple way to share the QR code of my LinkedIn profile, my Github profile, my pet projects, my blog, and probably other places I can't think of right now in a simple, straightforward manner.\n\nIf only...",
+			"image": "images/projects/qr-imprint-logo.png",
+			"icon": "mdi:qrcode",
+			"status": "new",
+			"since": 2026,
+			"featured": true,
+			"technologies": ["Svelte", "Vite", "PWA", "IndexedDB"],
+			"links": {
+				"live": "https://qrimprint.com"
+			},
+			"highlights": [
+				"Auto-detects popular sites and adds their icon",
+				"Offline-first: everything stays on your device",
+				"Share, download as PNG, or open the link"
+			]
+		},
+		{
 			"id": "one-minute-to-breathe",
 			"name": "One Minute to Breathe",
 			"tagline": "Sixty seconds to refocus",
 			"description": "An experiment in mindfulness. One-minute videos to allow you to simply breathe and refocus.",
-			"lore": "Back in 2016 my Apple Watch prompted me to breathe, and I chuckled: do I really need a reminder for that? One minute later, the stress that had been nipping at me all morning was gone. Years later, as the speed and chaos of life kept piling up, that one-minute pause became a habit, and the habit became this app.",
+			"lore": "It started with my first smartwatch. One day in the middle of work it vibrated and asked if I wanted to try a breathing exercise. I spent a minute breathing in rhythm with the pulsing rings and came away surprisingly refreshed. I didn't do it often, but it made an impression.\n\nFast forward to COVID: working from a sewing desk with a stool for a chair in the corner of our bedroom, with the isolation and meeting overload turning the stress up ten-fold. Needing a break, I stepped outside, looked down the road, and just... breathed. It helped surprisingly well. I remembered the watch, and I had an idea. I started recording peaceful moments to share with friends, the feedback was great, and that grew into this app.",
+			"image": "images/projects/one-minute-to-breathe-logo.png",
 			"icon": "material-symbols:air-rounded",
 			"status": "relaunched",
 			"since": 2016,
@@ -55,6 +78,7 @@
 			"tagline": "A decade-long journey, still going",
 			"description": "See how God answers prayer in your life with the option to share with others.",
 			"lore": "What began in 2014 as a pet project called Prayer Journal became Prayer Odyssey in 2016, the moment I got serious enough to register a domain name. Since then it's been my playground for nearly every stack I've wanted to learn: Zurb Foundation, Angular Material, Xamarin, NativeScript, and now Flutter. The odyssey continues.",
+			"image": "images/projects/prayer-odyssey-logo.png",
 			"icon": "material-symbols:volunteer-activism-outline-rounded",
 			"status": "relaunched",
 			"since": 2014,

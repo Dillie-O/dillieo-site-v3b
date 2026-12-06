@@ -8,6 +8,9 @@ export const techIconMap: { [key: string]: string } = {
 	Svelte: "mdi:lightning-bolt",
 	Vue: "mdi:triangle-outline",
 	Angular: "mdi:angular",
+	Vite: "mdi:lightning-bolt-outline",
+	PWA: "mdi:cellphone-arrow-down",
+	IndexedDB: "mdi:database-outline",
 
 	// Backend
 	"Node.js": "mdi:nodejs",

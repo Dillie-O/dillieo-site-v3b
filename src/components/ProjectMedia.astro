@@ -34,7 +34,7 @@ const icon = project.icon ?? "material-symbols:rocket-launch-outline-rounded";
     className,
 ]}>
     {image ? (
-        <Image src={image} alt={`${project.name} screenshot`} class="w-full h-full object-contain p-3" />
+        <Image src={image} alt={project.name} class="w-full h-full object-contain p-3" />
     ) : (
         <Icon name={icon} class:list={["text-[var(--primary)] opacity-80", iconClass]} />
     )}
