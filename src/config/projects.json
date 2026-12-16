@@ -19,20 +19,46 @@
 			"highlights": ["Real-time rooms, no sign-up", "Single-container deploy"]
 		},
 		{
-			"id": "btw-ai-daily-news",
-			"name": "BTW AI Daily News",
-			"tagline": "Your commute, briefed",
-			"description": "An experiment in AI-generated daily news audio. Unbiased news sources are scraped and a simple transcript is generated every morning for your morning commute.",
-			"lore": "An experiment to see whether AI could hand me a short, unbiased news briefing for the morning commute. Each morning, news sources are scraped, a simple transcript is written, and an audio episode is generated.",
-			"image": "images/projects/btw-ai-daily-news-logo.jpg",
-			"icon": "material-symbols:podcasts-rounded",
-			"status": "new",
+			"id": "prayer-odyssey",
+			"name": "Prayer Odyssey",
+			"tagline": "A decade-long journey, still going",
+			"description": "See how God answers prayer in your life with the option to share with others.",
+			"lore": "What began in 2014 as a pet project called Prayer Journal became Prayer Odyssey in 2016, the moment I got serious enough to register a domain name. Since then it's been my playground for nearly every stack I've wanted to learn: Zurb Foundation, Angular Material, Xamarin, NativeScript, and now Flutter. The odyssey continues.",
+			"image": "images/projects/prayer-odyssey-logo.png",
+			"icon": "material-symbols:volunteer-activism-outline-rounded",
+			"status": "relaunched",
+			"since": 2014,
 			"featured": true,
-			"technologies": ["AI", "n8n", "OpenAI", "Ollama"],
+			"technologies": ["Dart", "Flutter", "Firebase"],
 			"links": {
-				"live": "https://podcastindex.org/podcast/7563076"
+				"live": "https://prayerodyssey.com"
 			},
-			"highlights": ["AI automation", "Transcript and audio generation"]
+			"highlights": [
+				"Create small groups",
+				"Get notified when people are praying for you"
+			]
+		},
+		{
+			"id": "wallpaper-buddy",
+			"name": "Wallpaper Buddy",
+			"tagline": "Your wallpapers, cropped and shuffled",
+			"description": "A free Android app that finds the best slice of your wide wallpapers for your screen, then rotates through your collection on a schedule. No ads, no paywall, no tracking.",
+			"lore": "I collect wide desktop wallpapers, lots of anime art, and wanted them on my Lenovo Tab M9. I wanted two things: to crop each one so the best part actually lands on screen, and to have them rotate randomly so the tablet shows something different through the day.\n\nWhat I found were \"free\" wallpaper apps: ads at every turn, the good stuff behind a paywall, often no way to crop, and generally more hassle than the wallpapers were worth. None of them gave me both. So I built the one I wanted instead: another train hacking project, built on my commute a few stops at a time.",
+			"image": "images/projects/wallpaper-buddy-logo.png",
+			"icon": "material-symbols:wallpaper",
+			"status": "new",
+			"since": 2026,
+			"featured": true,
+			"technologies": ["Kotlin", "Jetpack Compose", "Android"],
+			"links": {
+				"live": "https://github.com/Dillie-O/wallpaper-buddy/releases/latest",
+				"source": "https://github.com/Dillie-O/wallpaper-buddy"
+			},
+			"highlights": [
+				"Smart crop finds the best slice of each image",
+				"Shuffle or cycle on a schedule, home and lock screen",
+				"Folder sync picks up new wallpapers automatically"
+			]
 		},
 		{
 			"id": "qr-imprint",
@@ -73,24 +99,20 @@
 			"highlights": ["Daily reminders", "Searchable library of videos"]
 		},
 		{
-			"id": "prayer-odyssey",
-			"name": "Prayer Odyssey",
-			"tagline": "A decade-long journey, still going",
-			"description": "See how God answers prayer in your life with the option to share with others.",
-			"lore": "What began in 2014 as a pet project called Prayer Journal became Prayer Odyssey in 2016, the moment I got serious enough to register a domain name. Since then it's been my playground for nearly every stack I've wanted to learn: Zurb Foundation, Angular Material, Xamarin, NativeScript, and now Flutter. The odyssey continues.",
-			"image": "images/projects/prayer-odyssey-logo.png",
-			"icon": "material-symbols:volunteer-activism-outline-rounded",
-			"status": "relaunched",
-			"since": 2014,
+			"id": "btw-ai-daily-news",
+			"name": "BTW AI Daily News",
+			"tagline": "Your commute, briefed",
+			"description": "An experiment in AI-generated daily news audio. Unbiased news sources are scraped and a simple transcript is generated every morning for your morning commute.",
+			"lore": "An experiment to see whether AI could hand me a short, unbiased news briefing for the morning commute. Each morning, news sources are scraped, a simple transcript is written, and an audio episode is generated.",
+			"image": "images/projects/btw-ai-daily-news-logo.jpg",
+			"icon": "material-symbols:podcasts-rounded",
+			"status": "new",
 			"featured": true,
-			"technologies": ["Dart", "Flutter", "Firebase"],
+			"technologies": ["AI", "n8n", "OpenAI", "Ollama"],
 			"links": {
-				"live": "https://prayerodyssey.com"
+				"live": "https://podcastindex.org/podcast/7563076"
 			},
-			"highlights": [
-				"Create small groups",
-				"Get notified when people are praying for you"
-			]
+			"highlights": ["AI automation", "Transcript and audio generation"]
 		},
 		{
 			"id": "bookmarkinator",
